@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A C solver and a Python benchmarking workflow for comparing tour quality and running time under fixed time budgets.">
-  <title>Benchmarking algorithms for the travelling salesman problem</title>
+  <meta name="description" content="The study compares constructive heuristics, local search and CPLEX-based methods for the symmetric travelling salesman problem under a fixed time budget.">
+  <title>An Investigation on Optimization Algorithms for the Travelling Salesman Problem</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,43 +14,50 @@
         <span>Operations Research 2</span>
         <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#reports">Report</a></nav>
       </div>
-      <h1>Benchmarking algorithms for the travelling salesman problem</h1>
-      <p>A C solver and a Python benchmarking workflow for comparing tour quality and running time under fixed time budgets.</p>
+      <h1>An Investigation on Optimization Algorithms for the Travelling Salesman Problem</h1>
+      <p>The study compares constructive heuristics, local search and CPLEX-based methods for the symmetric travelling salesman problem under a fixed time budget.</p>
     </div>
   </header>
   <main class="wrap">
     <dl class="metrics">
 <div class="metric"><dt>TSPLIB benchmark instances</dt><dd>65</dd></div>
 <div class="metric"><dt>node cutoff in the study</dt><dd>1,100</dd></div>
-<div class="metric"><dt>nominal final comparison budget</dt><dd>100 s</dd></div>
+<div class="metric"><dt>final time budget per method</dt><dd>100 s</dd></div>
     </dl>
-    <section id="results" class="result" aria-labelledby="results-title">
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p>The Benders solver certified an optimum on 58 of 65 TSPLIB instances within the 100-second budget. Heuristics often matched that optimum. When they missed it, local branching performed best among the heuristic and hybrid methods, followed by variable neighborhood search (VNS).</p><p>On the seven instances where Benders timed out, the report ranks VNS first for tour quality and the genetic algorithm second. For these instances the profiles compare each tour with the best observed cost. The true optimum was unconfirmed in those runs.</p>
+      <div class="result">
       <figure>
-        <img src="assets/quality-profile.png" width="1200" height="600" alt="Performance profiles for four methods show the fraction of cases within each percentage of the best observed tour.">
-        <figcaption>Tour quality relative to the best cost observed among the four displayed methods. The reference is computed separately for each instance.</figcaption>
+        <a href="assets/figures/overall_comparison_cost_optimal_profile.pdf"><img src="assets/overall-cost-optimal.png" width="922" height="691" alt="Cost profiles for six solver configurations on the 58 instances with certified optima."></a>
+        <figcaption>Figure 7.12a. Tour costs on the 58 instances with a certified optimum.</figcaption>
       </figure>
-      <div><h2 id="results-title">Results</h2><p>The original comparison tracks both quality and time. Seven instances reached the time limit in the original exact-method analysis. Their tours are compared as observed costs because optimality was unresolved in those runs.</p></div>
+      <figure>
+        <a href="assets/figures/overall_comparison_cost_timeout_profile.pdf"><img src="assets/overall-cost-timeout.png" width="922" height="691" alt="Cost profiles for the same six configurations on the seven instances where Benders timed out."></a>
+        <figcaption>Figure 7.12b. Tour costs on the seven instances where Benders timed out.</figcaption>
+      </figure>
+      </div>
     </section>
     <section id="method" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2><p>The solver includes constructive heuristics, 2-opt, tabu search, variable neighborhood search, and a genetic algorithm. The archived experiments also cover Benders and matheuristics. Mattia contributed to the Python benchmarks, parameter tuning and evaluation.</p>
     </section>
     <section id="reports" aria-labelledby="reports-title">
       <h2 id="reports-title">Report and results</h2>
-      <p>The report documents solver design, parameter tuning and the TSPLIB experiments. The chart above is a portfolio summary of archived tour costs. The individual figures below include the original runtime and cost profiles, tuning experiments and a280 tour plots.</p>
-      <p><strong><a href="assets/tsp-research-report.pdf">Full research report (PDF)</a></strong></p>
+      <p>Section 7.4.5 and Figure 7.12 present the final comparison. The report also documents parameter tuning, runtime profiles and the a280 tour experiment.</p>
+      <p><strong><a href="assets/tsp-research-report.pdf">Final submitted report (PDF)</a></strong></p>
       <details><summary>Original figures (PDF)</summary>
       <ul>
         <li><a href="assets/figures/a280-vns-cost.pdf">a280 VNS tour cost over time</a></li>
         <li><a href="assets/figures/a280-vns-tour.pdf">a280 tour from VNS</a></li>
-        <li><a href="assets/figures/alpha_grasp_2opt_cost_profile.pdf">Α-GRASP 2-opt cost profile</a></li>
-        <li><a href="assets/figures/alpha_grasp_2opt_iter_cost_profile.pdf">Α-GRASP 2-opt iterations cost profile</a></li>
-        <li><a href="assets/figures/alpha_grasp_2opt_iter_time_profile.pdf">Α-GRASP 2-opt iterations time profile</a></li>
-        <li><a href="assets/figures/alpha_grasp_2opt_time_profile.pdf">Α-GRASP 2-opt time profile</a></li>
-        <li><a href="assets/figures/alpha_grasp_cost_profile.pdf">Α-GRASP cost profile</a></li>
-        <li><a href="assets/figures/alpha_grasp_time_profile.pdf">Α-GRASP time profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_cost_profile.pdf">α-GRASP 2-opt cost profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_iter_cost_profile.pdf">α-GRASP 2-opt iterations cost profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_iter_time_profile.pdf">α-GRASP 2-opt iterations time profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_time_profile.pdf">α-GRASP 2-opt time profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_cost_profile.pdf">α-GRASP cost profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_time_profile.pdf">α-GRASP time profile</a></li>
         <li><a href="assets/figures/benders_tuning_cost_profile.pdf">Benders tuning cost profile</a></li>
-        <li><a href="assets/figures/extra_milage_cost_profile.pdf">Extra milage cost profile</a></li>
-        <li><a href="assets/figures/extra_milage_time_profile.pdf">Extra milage time profile</a></li>
+        <li><a href="assets/figures/extra_milage_cost_profile.pdf">Extra mileage cost profile</a></li>
+        <li><a href="assets/figures/extra_milage_time_profile.pdf">Extra mileage time profile</a></li>
         <li><a href="assets/figures/filtered_alpha_0.1_cost_profile.pdf">Filtered α 0.1 cost profile</a></li>
         <li><a href="assets/figures/filtered_alpha_0.1_time_profile.pdf">Filtered α 0.1 time profile</a></li>
         <li><a href="assets/figures/genetic_cost_profile.pdf">Genetic cost profile</a></li>

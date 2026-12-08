@@ -18,7 +18,7 @@ dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--accent); font-s
 section { padding: 2.4rem 0; border-bottom: 1px solid var(--line); }
 h2 { font-size: clamp(1.85rem,3vw,2.75rem); margin: 0 0 .85rem; }
 section p { max-width: 68ch; margin: .75rem 0; }
-.result { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 2rem; align-items: start; }
+.result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: start; }
 figure { margin: 0; min-width: 0; }
 img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .4rem; }
 figcaption, footer { font-size: .9rem; color: var(--muted); }

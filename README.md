@@ -1,4 +1,4 @@
-# Travelling Salesman Problem solver and benchmarks
+# An Investigation on Optimization Algorithms for the Travelling Salesman Problem
 
 Operations Research 2 project by Filippo Battisti and Mattia Calzavara. The C solver includes nearest neighbor, GRASP, 2-opt, tabu search, variable neighborhood search, a genetic algorithm, and optional exact and hybrid methods. Mattia contributed to the Python benchmarking workflow, parameter tuning and evaluation.
 
@@ -8,28 +8,32 @@ The default CMake build targets macOS and Linux and uses C23 and POSIX threads. 
 
 ## Archived benchmark
 
-The original comparison ran on 65 TSPLIB instances, using up to 100 seconds per method in the final evaluation. The archive contains [tour costs](benchmarks/tour-cost.csv), [runtimes](benchmarks/runtime.csv) and the [seven timeout cases](benchmarks/timeout-tour-cost.csv). A timed-out exact solver contributes its best observed tour. The tour-quality profile shows ratios to the best observed cost among the selected methods for each instance.
+The Benders solver certified an optimum on 58 of 65 TSPLIB instances within the 100-second budget. Heuristics often matched that optimum. When they missed it, local branching performed best among the heuristic and hybrid methods, followed by variable neighborhood search (VNS).
+
+On the seven instances where Benders timed out, the report ranks VNS first for tour quality and the genetic algorithm second. For these instances the profiles compare each tour with the best observed cost. The true optimum was unconfirmed in those runs.
+
+The repository includes [tour costs](benchmarks/tour-cost.csv), [runtimes](benchmarks/runtime.csv) and [the timeout subset](benchmarks/timeout-tour-cost.csv).
 
 ## Report and figures
 
-[Full research report (PDF)](docs/assets/tsp-research-report.pdf) · [Project page](https://mattiacalzavara.github.io/tsp-solver-benchmarks/)
+[Final submitted report (PDF)](docs/assets/tsp-research-report.pdf) · [Project page](https://mattiacalzavara.github.io/tsp-solver-benchmarks/)
 
-The report documents solver design, parameter tuning and the TSPLIB experiments. The chart above is a portfolio summary of archived tour costs. The individual figures below include the original runtime and cost profiles, tuning experiments and a280 tour plots.
+Section 7.4.5 and Figure 7.12 present the final comparison. The report also documents parameter tuning, runtime profiles and the a280 tour experiment.
 
 <details>
 <summary>Original figures (PDF)</summary>
 
 - [a280 VNS tour cost over time](docs/assets/figures/a280-vns-cost.pdf)
 - [a280 tour from VNS](docs/assets/figures/a280-vns-tour.pdf)
-- [Α-GRASP 2-opt cost profile](docs/assets/figures/alpha_grasp_2opt_cost_profile.pdf)
-- [Α-GRASP 2-opt iterations cost profile](docs/assets/figures/alpha_grasp_2opt_iter_cost_profile.pdf)
-- [Α-GRASP 2-opt iterations time profile](docs/assets/figures/alpha_grasp_2opt_iter_time_profile.pdf)
-- [Α-GRASP 2-opt time profile](docs/assets/figures/alpha_grasp_2opt_time_profile.pdf)
-- [Α-GRASP cost profile](docs/assets/figures/alpha_grasp_cost_profile.pdf)
-- [Α-GRASP time profile](docs/assets/figures/alpha_grasp_time_profile.pdf)
+- [α-GRASP 2-opt cost profile](docs/assets/figures/alpha_grasp_2opt_cost_profile.pdf)
+- [α-GRASP 2-opt iterations cost profile](docs/assets/figures/alpha_grasp_2opt_iter_cost_profile.pdf)
+- [α-GRASP 2-opt iterations time profile](docs/assets/figures/alpha_grasp_2opt_iter_time_profile.pdf)
+- [α-GRASP 2-opt time profile](docs/assets/figures/alpha_grasp_2opt_time_profile.pdf)
+- [α-GRASP cost profile](docs/assets/figures/alpha_grasp_cost_profile.pdf)
+- [α-GRASP time profile](docs/assets/figures/alpha_grasp_time_profile.pdf)
 - [Benders tuning cost profile](docs/assets/figures/benders_tuning_cost_profile.pdf)
-- [Extra milage cost profile](docs/assets/figures/extra_milage_cost_profile.pdf)
-- [Extra milage time profile](docs/assets/figures/extra_milage_time_profile.pdf)
+- [Extra mileage cost profile](docs/assets/figures/extra_milage_cost_profile.pdf)
+- [Extra mileage time profile](docs/assets/figures/extra_milage_time_profile.pdf)
 - [Filtered α 0.1 cost profile](docs/assets/figures/filtered_alpha_0.1_cost_profile.pdf)
 - [Filtered α 0.1 time profile](docs/assets/figures/filtered_alpha_0.1_time_profile.pdf)
 - [Genetic cost profile](docs/assets/figures/genetic_cost_profile.pdf)
