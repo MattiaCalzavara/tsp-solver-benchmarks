@@ -12,7 +12,7 @@
     <div class="wrap">
       <div class="course">
         <span>Operations Research 2</span>
-        <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#run">Reproduce</a></nav>
+        <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#reports">Report</a></nav>
       </div>
       <h1>Benchmarking algorithms for the travelling salesman problem</h1>
       <p>A C solver and a Python benchmarking workflow for comparing tour quality and running time under fixed time budgets.</p>
@@ -34,11 +34,43 @@
     <section id="method" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2><p>The solver includes constructive heuristics, 2-opt, tabu search, variable neighborhood search, and a genetic algorithm. The archived experiments also cover Benders and matheuristics. Mattia contributed to the Python benchmarks, parameter tuning and evaluation.</p>
     </section>
-    <section id="run" aria-labelledby="run-title">
-      <h2 id="run-title">Reproduce the analysis</h2><p>The default build runs the heuristics using generated instances. The archived TSPLIB experiment tables are included in the repository. Exact methods require separate CPLEX and Concorde installations.</p>
-      <pre><code>cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-python3 benchmarks/run.py --nodes 50 --seeds 3 --seconds 1</code></pre>
+    <section id="reports" aria-labelledby="reports-title">
+      <h2 id="reports-title">Report and results</h2>
+      <p>The report documents solver design, parameter tuning and the TSPLIB experiments. The chart above is a portfolio summary of archived tour costs. The individual figures below include the original runtime and cost profiles, tuning experiments and a280 tour plots.</p>
+      <p><strong><a href="assets/tsp-research-report.pdf">Full research report (PDF)</a></strong></p>
+      <details><summary>Original figures (PDF)</summary>
+      <ul>
+        <li><a href="assets/figures/a280-vns-cost.pdf">a280 VNS tour cost over time</a></li>
+        <li><a href="assets/figures/a280-vns-tour.pdf">a280 tour from VNS</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_cost_profile.pdf">Α-GRASP 2-opt cost profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_iter_cost_profile.pdf">Α-GRASP 2-opt iterations cost profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_iter_time_profile.pdf">Α-GRASP 2-opt iterations time profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_2opt_time_profile.pdf">Α-GRASP 2-opt time profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_cost_profile.pdf">Α-GRASP cost profile</a></li>
+        <li><a href="assets/figures/alpha_grasp_time_profile.pdf">Α-GRASP time profile</a></li>
+        <li><a href="assets/figures/benders_tuning_cost_profile.pdf">Benders tuning cost profile</a></li>
+        <li><a href="assets/figures/extra_milage_cost_profile.pdf">Extra milage cost profile</a></li>
+        <li><a href="assets/figures/extra_milage_time_profile.pdf">Extra milage time profile</a></li>
+        <li><a href="assets/figures/filtered_alpha_0.1_cost_profile.pdf">Filtered α 0.1 cost profile</a></li>
+        <li><a href="assets/figures/filtered_alpha_0.1_time_profile.pdf">Filtered α 0.1 time profile</a></li>
+        <li><a href="assets/figures/genetic_cost_profile.pdf">Genetic cost profile</a></li>
+        <li><a href="assets/figures/genetic_time_profile.pdf">Genetic time profile</a></li>
+        <li><a href="assets/figures/heuristic_comparison_cost_profile.pdf">Heuristic comparison cost profile</a></li>
+        <li><a href="assets/figures/heuristic_comparison_time_profile.pdf">Heuristic comparison time profile</a></li>
+        <li><a href="assets/figures/k_grasp_2opt_cost_profile.pdf">K-GRASP 2-opt cost profile</a></li>
+        <li><a href="assets/figures/k_grasp_2opt_iter_cost_profile.pdf">K-GRASP 2-opt iterations cost profile</a></li>
+        <li><a href="assets/figures/k_grasp_2opt_iter_time_profile.pdf">K-GRASP 2-opt iterations time profile</a></li>
+        <li><a href="assets/figures/k_grasp_2opt_time_profile.pdf">K-GRASP 2-opt time profile</a></li>
+        <li><a href="assets/figures/k_grasp_cost_profile.pdf">K-GRASP cost profile</a></li>
+        <li><a href="assets/figures/k_grasp_time_profile.pdf">K-GRASP time profile</a></li>
+        <li><a href="assets/figures/matheuristic_refinement_comparison_cost_profile.pdf">Matheuristic refinement comparison cost profile</a></li>
+        <li><a href="assets/figures/overall_comparison_cost_optimal_profile.pdf">Overall comparison cost profile on solved instances</a></li>
+        <li><a href="assets/figures/overall_comparison_cost_timeout_profile.pdf">Overall comparison cost profile on timed-out instances</a></li>
+        <li><a href="assets/figures/overall_comparison_time_optimal_profile.pdf">Overall comparison time profile on solved instances</a></li>
+        <li><a href="assets/figures/overall_comparison_time_timeout_profile.pdf">Overall comparison time profile on timed-out instances</a></li>
+        <li><a href="assets/figures/refinement_tabu_tuning_cost_profile.pdf">Refinement tabu search tuning cost profile</a></li>
+        <li><a href="assets/figures/refinement_vns_tuning_cost_profile.pdf">Refinement VNS tuning cost profile</a></li>
+      </ul></details>
     </section>
   </main>
   <footer class="wrap">Filippo Battisti and Mattia Calzavara</footer>
