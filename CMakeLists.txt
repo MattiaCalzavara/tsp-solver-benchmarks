@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.21)
+project(tsp_solver LANGUAGES C)
+
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+find_package(Threads REQUIRED)
+
+file(GLOB_RECURSE solver_sources CONFIGURE_DEPENDS src/*.c)
+list(REMOVE_ITEM solver_sources "${CMAKE_CURRENT_SOURCE_DIR}/src/main.c")
+add_library(tsp_solver STATIC ${solver_sources})
+target_include_directories(tsp_solver PUBLIC include PRIVATE src vendor/convhull)
+target_compile_definitions(tsp_solver PRIVATE _UNIX)
+target_link_libraries(tsp_solver PRIVATE m Threads::Threads ${CMAKE_DL_LIBS})
+
+option(ENABLE_EXACT_SOLVER "Build with externally installed CPLEX and Concorde" OFF)
+if(ENABLE_EXACT_SOLVER)
+    list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+    find_package(CPLEX REQUIRED)
+    find_path(CONCORDE_INCLUDE_DIR NAMES concorde.h REQUIRED)
+    find_library(CONCORDE_LIBRARY NAMES concorde REQUIRED)
+    target_include_directories(tsp_solver PRIVATE ${CPLEX_INCLUDE_DIRS} ${CONCORDE_INCLUDE_DIR})
+    target_link_libraries(tsp_solver PRIVATE ${CPLEX_LIBRARIES} ${CONCORDE_LIBRARY})
+else()
+    target_compile_definitions(tsp_solver PRIVATE _NO_CPLEX)
+endif()
+
+add_executable(tsp src/main.c)
+target_link_libraries(tsp PRIVATE tsp_solver)

@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; --paper: #fffdfa; --ink: #13272e; --muted: #465e65; --line: #d7dddb; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+header { background: var(--hero); color: #fff; padding: 1rem 0 3.75rem; }
+.course { display: flex; justify-content: space-between; gap: .75rem 2rem; flex-wrap: wrap; align-items: center;
+  font-size: .9rem; padding: .5rem 0 1rem; border-bottom: 1px solid #ffffff44; }
+nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
+h1 { margin: 2rem 0 1rem; max-width: 17ch; font-size: clamp(2.5rem, 6vw, 5.2rem); }
+header p { max-width: 59ch; margin: 0; color: #eef4f3; font-size: 1.13rem; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 1.6rem 0; border-bottom: 1px solid var(--line); gap: 1rem; }
+.metric { display: flex; flex-direction: column-reverse; gap: .25rem; }
+dt { color: var(--muted); font-size: .925rem; }
+dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--accent); font-size: clamp(1.35rem,3.8vw,2.4rem); font-weight: 650; line-height: 1.2; }
+section { padding: 2.4rem 0; border-bottom: 1px solid var(--line); }
+h2 { font-size: clamp(1.85rem,3vw,2.75rem); margin: 0 0 .85rem; }
+section p { max-width: 68ch; margin: .75rem 0; }
+.result { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 2rem; align-items: start; }
+figure { margin: 0; min-width: 0; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .4rem; }
+figcaption, footer { font-size: .9rem; color: var(--muted); }
+figcaption { margin-top: .5rem; }
+pre { margin: .9rem 0; padding: .9rem 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: .4rem; background: #f0f3f2; font-size: .95rem; }
+footer { padding: 1.3rem 0 2rem; }
+@media (max-width: 45rem) { .result { grid-template-columns: 1fr; gap: 1.25rem; } }
+@media (max-width: 30rem) { .wrap { width: calc(100% - 2rem); } header { padding-bottom: 2rem; } .metrics { grid-template-columns: 1fr; } }

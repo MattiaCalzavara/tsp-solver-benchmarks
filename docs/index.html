@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" style="--hero:#312b52;--accent:#614791">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A C solver and a Python benchmarking workflow for comparing tour quality and running time under fixed time budgets.">
+  <title>Benchmarking algorithms for the travelling salesman problem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="course">
+        <span>Operations Research 2</span>
+        <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#run">Reproduce</a></nav>
+      </div>
+      <h1>Benchmarking algorithms for the travelling salesman problem</h1>
+      <p>A C solver and a Python benchmarking workflow for comparing tour quality and running time under fixed time budgets.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <dl class="metrics">
+<div class="metric"><dt>TSPLIB benchmark instances</dt><dd>65</dd></div>
+<div class="metric"><dt>node cutoff in the study</dt><dd>1,100</dd></div>
+<div class="metric"><dt>nominal final comparison budget</dt><dd>100 s</dd></div>
+    </dl>
+    <section id="results" class="result" aria-labelledby="results-title">
+      <figure>
+        <img src="assets/quality-profile.png" width="1200" height="600" alt="Performance profiles for four methods show the fraction of cases within each percentage of the best observed tour.">
+        <figcaption>Tour quality relative to the best cost observed among the four displayed methods. The reference is computed separately for each instance.</figcaption>
+      </figure>
+      <div><h2 id="results-title">Results</h2><p>The original comparison tracks both quality and time. Seven instances reached the time limit in the original exact-method analysis. Their tours are compared as observed costs because optimality was unresolved in those runs.</p></div>
+    </section>
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2><p>The solver includes constructive heuristics, 2-opt, tabu search, variable neighborhood search, and a genetic algorithm. The archived experiments also cover Benders and matheuristics. Mattia contributed to the Python benchmarks, parameter tuning and evaluation.</p>
+    </section>
+    <section id="run" aria-labelledby="run-title">
+      <h2 id="run-title">Reproduce the analysis</h2><p>The default build runs the heuristics using generated instances. The archived TSPLIB experiment tables are included in the repository. Exact methods require separate CPLEX and Concorde installations.</p>
+      <pre><code>cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+python3 benchmarks/run.py --nodes 50 --seeds 3 --seconds 1</code></pre>
+    </section>
+  </main>
+  <footer class="wrap">Filippo Battisti and Mattia Calzavara</footer>
+</body>
+</html>
